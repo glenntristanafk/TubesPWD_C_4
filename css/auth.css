@@ -1,99 +1,423 @@
 /* Halaman masuk & daftar */
-.auth-bg{
-  background:#dfe5f1;
-  min-height:100vh;display:grid;
-  place-items:center;
-  padding:24px
+.auth-bg {
+  background: #dfe5f1;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  transition: opacity .35s
 }
-.auth-card{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  width:min(900px,100%);
-  min-height:420px;
-  border-radius:20px;
-  overflow:hidden;
-  background:#fff;
-  box-shadow:0 20px 50px rgba(30,50,100,.15)
+
+.auth-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: min(900px, 100%);
+  min-height: 420px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 20px 50px rgba(30, 50, 100, .15);
+  animation: rise .55s cubic-bezier(.2, .8, .2, 1) both
 }
-.auth-form{
-  padding:44px 40px
+
+.auth-form {
+  padding: 44px 40px
 }
-.auth-form h1{
-  font-family:var(--serif);
-  font-weight:500;
-  font-size:26px
+
+.auth-form h1 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 26px
 }
-.auth-side{
-  background:var(--blue);
-  color:#fff;
-  text-align:center;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  padding:40px;
-  position:relative;
-  overflow:hidden
+
+.auth-form h1,
+.auth-form>p,
+.auth-form label,
+.auth-form .btn-block {
+  animation: rise .5s ease both
 }
-.auth-side::before{
-  content:"";
-  position:absolute;
-  width:300px;
-  height:300px;
-  border-radius:50%;
-  border:1px solid rgba(255,255,255,.12);
-  top:-140px;
-  right:-100px
+
+.auth-form>p {
+  animation-delay: .08s
 }
-.auth-side h2{
-  font-size:28px;
-  margin:0 0 14px
+
+.auth-form label {
+  animation-delay: .14s
 }
-.auth-side p{
-  font-size:12px;
-  line-height:1.6;
-  max-width:280px;
-  margin:0 0 26px;
-  opacity:.9
+
+.auth-form .btn-block {
+  animation-delay: .22s
 }
-.input-wrap{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  border:1px solid var(--line);
-  background:var(--soft);
-  border-radius:8px;
-  padding:0 12px;
-  color:var(--muted)
+
+.auth-side {
+  background: var(--blue);
+  color: #fff;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  position: relative;
+  overflow: hidden
 }
-.input-wrap input{
-  border:0;
-  background:transparent;
-  padding:0;
-  flex:1;
-  height:42px;
-  min-width:0
+
+.auth-side::before {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .12);
+  top: -140px;
+  right: -100px;
+  animation: float 9s ease-in-out infinite
 }
-.input-wrap input:focus{
-  outline:0
+
+.auth-side::after {
+  content: "";
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .10);
+  bottom: -110px;
+  left: -80px;
+  animation: float 11s ease-in-out infinite reverse
 }
-.input-wrap:focus-within{
-  border-color:var(--blue)
+
+.auth-side>* {
+  position: relative;
+  z-index: 1
 }
-.input-wrap img{
-  flex:none;
-  display:block
+
+.auth-side h2 {
+  font-size: 28px;
+  margin: 0 0 14px
 }
-.eye{
-  border:0;
-  background:none;
-  color:var(--muted);
-  cursor:pointer;
-  display:flex;
-  padding:0
+
+.auth-side p {
+  font-size: 12px;
+  line-height: 1.6;
+  max-width: 280px;
+  margin: 0 0 26px;
+  opacity: .9
 }
-.form-msg{min-height:20px;margin:14px 0 6px;font-size:12px;color:var(--red)}
-.form-msg.good{color:var(--green)}
-@media(max-width:820px){
-  .auth-card{grid-template-columns:1fr}.auth-side{order:2;padding:30px}
+
+/* Field */
+.input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--line);
+  background: var(--soft);
+  border-radius: 8px;
+  padding: 0 12px;
+  color: var(--muted);
+  transition: border-color .2s, box-shadow .2s, background .2s
+}
+
+.input-wrap input {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  flex: 1;
+  height: 42px;
+  min-width: 0
+}
+
+.input-wrap input:focus {
+  outline: 0
+}
+
+.input-wrap:focus-within {
+  border-color: var(--blue);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(40, 90, 200, .15)
+}
+
+.input-wrap.ok {
+  border-color: var(--green)
+}
+
+.input-wrap.bad {
+  border-color: var(--red)
+}
+
+.input-wrap:focus-within img {
+  opacity: 1
+}
+
+.input-wrap img {
+  flex: none;
+  display: block;
+  opacity: .6;
+  transition: opacity .2s
+}
+
+.eye {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  display: flex;
+  padding: 0;
+  transition: transform .15s
+}
+
+.eye:hover {
+  transform: scale(1.15)
+}
+
+.eye.on {
+  opacity: .6
+}
+
+/* Petunjuk kecil di bawah field */
+.hint {
+  font-size: 11px;
+  min-height: 0;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  margin: 0;
+  transition: max-height .25s, opacity .25s, margin .25s
+}
+
+.hint.ok {
+  color: var(--green)
+}
+
+.hint.bad {
+  color: var(--red)
+}
+
+.hint.ok,
+.hint.bad {
+  max-height: 20px;
+  opacity: 1;
+  margin: 4px 0 0
+}
+
+.caps {
+  font-size: 11px;
+  color: #b07a00;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height .25s, opacity .25s
+}
+
+.caps.show {
+  max-height: 20px;
+  opacity: 1;
+  margin-top: 4px
+}
+
+/* Meter kekuatan password */
+.strength {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--muted)
+}
+
+.strength .track {
+  flex: 1;
+  height: 4px;
+  background: #dfe5f1;
+  border-radius: 9px;
+  overflow: hidden
+}
+
+.strength i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--red);
+  transition: width .3s, background .3s
+}
+
+.strength span {
+  min-width: 48px;
+  text-align: right
+}
+
+.strength[data-level="1"] i {
+  background: var(--red)
+}
+
+.strength[data-level="2"] i {
+  background: #e0a800
+}
+
+.strength[data-level="3"] i {
+  background: #7ab648
+}
+
+.strength[data-level="4"] i {
+  background: var(--green)
+}
+
+/* Syarat password per poin */
+.tips {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height .3s, opacity .3s
+}
+
+.tips.show {
+  max-height: 120px;
+  opacity: 1;
+  margin-top: 8px
+}
+
+.tips p {
+  margin: 0 0 4px;
+  font-size: 11px;
+  color: var(--muted)
+}
+
+.tips.full p {
+  color: var(--green)
+}
+
+.tips ul {
+  list-style: none;
+  margin: 0;
+  padding: 0
+}
+
+.tips li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  padding: 3px 0;
+  color: var(--muted);
+  transition: color .25s
+}
+
+.tips li b {
+  font-weight: 700;
+  width: 16px;
+  text-align: right
+}
+
+.tips li.done {
+  color: var(--green)
+}
+
+/* Pesan */
+.form-msg {
+  min-height: 20px;
+  margin: 14px 0 6px;
+  font-size: 12px;
+  color: var(--red)
+}
+
+.form-msg.good {
+  color: var(--green)
+}
+
+.form-msg.pop {
+  animation: pop .3s ease
+}
+
+/* Tombol */
+.auth-card .btn {
+  transition: transform .15s, filter .2s, box-shadow .2s
+}
+
+.auth-card .btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow: 0 6px 14px rgba(40, 90, 200, .25)
+}
+
+.auth-card .btn:active:not(:disabled) {
+  transform: scale(.97)
+}
+
+.auth-side .btn:hover {
+  background: #fff;
+  color: var(--blue)
+}
+
+.busy .btn {
+  opacity: .75;
+  cursor: wait
+}
+
+/* Animasi */
+.shake {
+  animation: shake .4s
+}
+
+body.leaving {
+  opacity: 0
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px)
+  }
+
+  to {
+    opacity: 1;
+    transform: none
+  }
+}
+
+@keyframes shake {
+
+  20%,
+  60% {
+    transform: translateX(-7px)
+  }
+
+  40%,
+  80% {
+    transform: translateX(7px)
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(.96)
+  }
+
+  to {
+    opacity: 1;
+    transform: none
+  }
+}
+
+@keyframes float {
+  50% {
+    transform: translate(-14px, 12px)
+  }
+}
+
+@media(max-width:820px) {
+  .auth-card {
+    grid-template-columns: 1fr
+  }
+
+  .auth-side {
+    order: 2;
+    padding: 30px
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  * {
+    animation: none !important;
+    transition: none !important
+  }
 }
